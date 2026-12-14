@@ -2,6 +2,16 @@
 
 This project implements and evaluates ADRec using the authors' code. We compare ADRec, GRU4Rec, and SASRec+ on Amazon Baby, Amazon Beauty, and MovieLens-100K. Our extensions study diffusion steps, warm-up, pretrained embeddings, and maximum sequence length. A local web demo serves recommendations from a trained checkpoint.
 
+## Get the datasets
+
+From the repository root, run the following command with Python 3 to download the exact Amazon Baby, Amazon Beauty, and MovieLens-100K splits used in the experiments.
+
+```bash
+python3 -m scripts.download_datasets
+```
+
+The script checks each file against the [dataset catalog](configs/datasets.json) and saves it under `data/<dataset>/dataset.pkl`. It verifies existing files without replacing them. See [dataset setup and sources](data/README.md) for individual downloads and usage terms.
+
 ## Model comparison across datasets
 
 All nine model–dataset combinations have five completed runs (seeds 42–46). Each dataset has its own trained models and item vocabulary. The table shows test HR@20 and NDCG@20 as percentages, with mean ± sample standard deviation. These are the maximum-length-50 runs; ADRec uses our per-seed pretrained embeddings and 32 diffusion steps, and GRU4Rec is trained on every position of each history (see [GRU4Rec training targets](#gru4rec-training-targets)). Each model link opens its saved summary, including the other evaluation cutoffs.
